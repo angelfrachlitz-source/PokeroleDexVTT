@@ -1,0 +1,127 @@
+:root {
+  --color-grass: #5cb85c;
+  --color-menu-blue: #4a90d9;
+  --color-fight-red: #e74c3c;
+  --color-bag-orange: #f39c12;
+  --color-run-blue: #3498db;
+  --color-cream: #f5f0e1;
+  --color-dark-border: #2c3e50;
+  --color-hp-green: #78c850;
+  --color-hp-yellow: #f8d030;
+  --color-hp-red: #f85888;
+  --color-exp-blue: #6890f0;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.pixel-window {
+  background: var(--color-cream);
+  border: 3px solid var(--color-dark-border);
+  box-shadow:
+    inset -2px -2px 0 rgba(0, 0, 0, 0.2),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.5),
+    4px 4px 0 rgba(0, 0, 0, 0.15);
+  font-family: var(--font-body);
+}
+
+.pixel-window__titlebar {
+  background: var(--color-menu-blue);
+  color: white;
+  padding: 8px 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-dark-border);
+}
+
+.pixel-button {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 10px 16px;
+  border: 3px solid var(--color-dark-border);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 2px 2px 0 var(--color-dark-border);
+}
+
+.pixel-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-dark-border);
+}
+
+.pixel-button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-dark-border);
+}
+
+.pixel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixel-button--fight { background: var(--color-fight-red); color: white; }
+.pixel-button--bag { background: var(--color-bag-orange); color: white; }
+.pixel-button--pokemon { background: var(--color-grass); color: white; }
+.pixel-button--run { background: var(--color-run-blue); color: white; }
+.pixel-button--default { background: var(--color-cream); color: var(--color-dark-border); }
+
+.stat-bar {
+  height: 12px;
+  background: #333;
+  border: 2px solid var(--color-dark-border);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.stat-bar__fill {
+  height: 100%;
+  transition: width 0.4s ease-out;
+}
+
+.stat-bar__fill--hp { background: var(--color-hp-green); }
+.stat-bar__fill--hp-warning { background: var(--color-hp-yellow); }
+.stat-bar__fill--hp-critical { background: var(--color-hp-red); }
+.stat-bar__fill--exp { background: var(--color-exp-blue); }
+
+.type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: var(--font-pixel);
+  color: white;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+}
+
+.type-badge--normal { background: #a8a878; }
+.type-badge--fire { background: #f08030; }
+.type-badge--water { background: #6890f0; }
+.type-badge--electric { background: #f8d030; color: #333; }
+.type-badge--grass { background: #78c850; }
+.type-badge--ice { background: #98d8d8; color: #333; }
+.type-badge--fighting { background: #c03028; }
+.type-badge--poison { background: #a040a0; }
+.type-badge--ground { background: #e0c068; color: #333; }
+.type-badge--flying { background: #a890f0; }
+.type-badge--psychic { background: #f85888; }
+.type-badge--bug { background: #a8b820; }
+.type-badge--rock { background: #b8a038; }
+.type-badge--ghost { background: #705898; }
+.type-badge--dragon { background: #7038f8; }
+.type-badge--dark { background: #705848; }
+.type-badge--steel { background: #b8b8d0; color: #333; }
+.type-badge--fairy { background: #ee99ac; color: #333; }
+
+.action-pip {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-dark-border);
+  display: inline-block;
+}
+
+.action-pip--used { background: var(--color-dark-border); }
+.action-pip--available { background: var(--color-grass); }

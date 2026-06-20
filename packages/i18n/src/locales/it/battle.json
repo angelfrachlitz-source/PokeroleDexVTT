@@ -1,0 +1,12 @@
+{
+  "actions": {
+    "fight": "Lotta",
+    "bag": "Borsa",
+    "pokemon": "Pokémon",
+    "run": "Fuga"
+  },
+  "turnOrder": "Ordine di Iniziativa",
+  "actionsRemaining": "{{used}}/{{max}} azioni",
+  "reactionWindow": "Finestra Reazione — Schivare o Scontrare?",
+  "round": "Round {{n}}"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "pokeroledex",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "build:game-data": "tsx scripts/build-game-data-index.ts",
+    "preload:pokeapi": "tsx scripts/preload-pokeapi.ts"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

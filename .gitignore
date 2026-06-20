@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.turbo/
+*.local
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+packages/game-data/src/generated/
+supabase/.env.local
+supabase/.env.secrets
+apps/web/public/assets/pokemon/
+.vscode/
+!.vscode/extensions.json

@@ -1,0 +1,12 @@
+{
+  "actions": {
+    "fight": "Fight",
+    "bag": "Bag",
+    "pokemon": "Pokémon",
+    "run": "Run"
+  },
+  "turnOrder": "Turn Order",
+  "actionsRemaining": "{{used}}/{{max}} actions",
+  "reactionWindow": "Reaction Window — Evade or Clash?",
+  "round": "Round {{n}}"
+}

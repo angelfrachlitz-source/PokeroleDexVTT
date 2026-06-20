@@ -1,0 +1,32 @@
+---
+description: Core project context and architecture rules for PokeroleDex VTT
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# PokeroleDex VTT — Project Rules
+
+Read `doc/ai-context/PROJECT_CONTEXT.md` at session start.
+
+## Architecture
+- Monorepo: pnpm workspaces + Turborepo
+- Packages never import from `apps/web`
+- Features never import sibling features — shared logic in `packages/`
+- Game stats from `pokerole-data/` only; PokeAPI for visuals only
+- Dice rolls server-authoritative via Supabase Edge Functions
+- GM is source of truth for battle/map state
+
+## Data
+- Do NOT modify `pokerole-data/` or `manual-pokerole/`
+- Use `@pokeroledex/game-data` for all game content lookups
+- Use `@pokeroledex/dice` for all random rolls (never `Math.random()` in game logic)
+
+## UI
+- All user-facing strings via `@pokeroledex/i18n` (IT + EN)
+- Use `@pokeroledex/ui` components (PixelWindow, PixelButton, etc.)
+- Follow `doc/09-ui-ux-guidelines.md` for styling
+
+## Standards
+- Follow `doc/ai-context/CODING_STANDARDS.md`
+- Update `doc/ai-context/FEATURE_FLAGS.md` when completing features

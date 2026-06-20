@@ -1,0 +1,43 @@
+---
+description: Pixel-modern UI style conventions for PokeroleDex VTT
+globs:
+  - packages/ui/**
+  - apps/web/src/**
+---
+
+# UI Pixel Style Rules
+
+Follow `doc/09-ui-ux-guidelines.md`.
+
+## Aesthetic
+- Pixel art borders and game elements (HG/SS inspired)
+- Modern clean UI for forms, chat, data panels
+- Sharp corners on pixel elements (no border-radius on PixelWindow)
+
+## Colors (CSS variables)
+- Grass: `--color-grass` #5CB85C
+- Menu blue: `--color-menu-blue` #4A90D9
+- Fight red: `--color-fight-red` #E74C3C
+- Cream background: `--color-cream` #F5F0E1
+
+## Fonts
+- Titles/buttons: Press Start 2P (`var(--font-pixel)`)
+- Body: Inter (`var(--font-body)`)
+- Dice/numbers: JetBrains Mono (`var(--font-mono)`)
+
+## Components
+Always use `@pokeroledex/ui`:
+- `PixelWindow` for modal/panel containers
+- `PixelButton` with variants: fight, bag, pokemon, run, default
+- `StatBar` for HP/XP
+- `TypeBadge` for Pokémon types
+- `ActionPips` for battle action counter
+- `DiceRollDisplay` for roll results
+
+## Battle UI
+- 4 action buttons: Lotta/Fight (red), Borsa/Bag (orange), Pokémon (green), Fuga/Run (blue)
+- Turn order bar horizontal at top of battle overlay
+- HP bars change color: green > yellow (50%) > red (25%)
+
+## i18n
+Never hardcode UI strings — use `useTranslation()` from `@pokeroledex/i18n`.

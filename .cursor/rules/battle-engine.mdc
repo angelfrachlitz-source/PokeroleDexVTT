@@ -1,0 +1,33 @@
+---
+description: Rules for implementing PokéRole 3.0 combat in rules-engine and battle features
+globs:
+  - packages/rules-engine/**
+  - apps/web/src/features/battle/**
+  - supabase/functions/battle-action/**
+---
+
+# Battle Engine Rules
+
+Read `doc/ai-context/BATTLE_RULES_CONTEXT.md` before any changes.
+
+## Implementation Location
+- All combat formulas in `@pokeroledex/rules-engine`
+- UI only displays state and sends action intents
+- Edge Function `battle-action` calls rules-engine + dice server-side
+
+## Key Formulas (PokéRole 3.0)
+- Initiative = Dexterity + Alert + 1d6
+- Success on d6 = 4, 5, 6
+- Actions per round: 1→1, 2→2, 3→3, 4→4, 5→5 required successes
+- Damage pool = Attr + Power - DEF (min 1 die)
+- 0 damage successes still = 1 damage
+- Pain: half HP = -1, 1 HP = -2 successes
+
+## Testing
+- Every formula needs unit test in `packages/rules-engine`
+- Use deterministic RNG in tests: `{ rng: () => fixedValue }`
+
+## Do NOT
+- Put damage/initiative math in React components
+- Allow client-side dice for battle actions
+- Deviate from manual without documenting in `doc/05-combat-system.md`

@@ -1,0 +1,12 @@
+# PokeroleDex VTT — Supabase local config
+# Project linked: pokeroledex-vtt (tuirlygilqkwgukqfiib)
+
+[api]
+enabled = true
+port = 54321
+
+[functions.dice-roll]
+verify_jwt = false
+
+[functions.battle-action]
+verify_jwt = false
