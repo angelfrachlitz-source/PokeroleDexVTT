@@ -3,5 +3,8 @@
   "suitcase": "Suitcase — Campaigns",
   "door": "Door — Log out",
   "bookshelf": "PokéRole Manual",
-  "roomTitle": "Your Room"
+  "arcade": "Arcade — Coming soon",
+  "roomTitle": "Your Room",
+  "welcome": "Hi, {{name}}!",
+  "hint": "Click an object in the room to begin"
 }

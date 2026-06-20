@@ -52,6 +52,7 @@ function makeCombatant(id: string, roll: number, score: number): Combatant {
     id,
     type: 'pokemon',
     name: id,
+    side: 'ally',
     rank: 'Rookie',
     types: ['Normal'],
     hp: { current: 10, max: 10 },

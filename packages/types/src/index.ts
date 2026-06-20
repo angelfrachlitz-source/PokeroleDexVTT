@@ -250,6 +250,9 @@ export interface Combatant {
   type: CombatantType;
   name: string;
   ownerId?: string;
+  side: 'ally' | 'enemy';
+  spriteUrl?: string;
+  moves?: string[];
   rank: Rank;
   types: string[];
   hp: HpWill;

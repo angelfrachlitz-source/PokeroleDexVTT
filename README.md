@@ -30,6 +30,8 @@ Free browser-based Virtual Tabletop for **PokéRole Core 3.0** — play Pokémon
 
 ### Install
 
+**Usa solo pnpm** (mai `npm install`):
+
 ```bash
 pnpm install
 ```

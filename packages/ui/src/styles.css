@@ -125,3 +125,263 @@
 
 .action-pip--used { background: var(--color-dark-border); }
 .action-pip--available { background: var(--color-grass); }
+
+/* ---- Modal / Overlay ---- */
+.pixel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 14, 26, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+  animation: pixel-fade 0.15s ease-out both;
+}
+
+.pixel-modal {
+  max-width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  animation: pixel-pop 0.2s ease-out both;
+}
+
+@keyframes pixel-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pixel-pop {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Tabs ---- */
+.pixel-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 3px solid var(--color-dark-border);
+}
+.pixel-tab {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 8px 12px;
+  border: 3px solid var(--color-dark-border);
+  border-bottom: none;
+  background: var(--color-cream);
+  color: var(--color-dark-border);
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  top: 3px;
+  opacity: 0.6;
+}
+.pixel-tab--active {
+  background: var(--color-menu-blue);
+  color: white;
+  opacity: 1;
+}
+
+/* ---- Toast ---- */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+}
+.toast {
+  min-width: 220px;
+  max-width: 340px;
+  padding: 12px 14px;
+  border: 3px solid var(--color-dark-border);
+  background: var(--color-cream);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: pixel-pop 0.18s ease-out both;
+}
+.toast--success { border-left: 8px solid var(--color-grass); }
+.toast--error { border-left: 8px solid var(--color-fight-red); }
+.toast--info { border-left: 8px solid var(--color-menu-blue); }
+
+/* ---- IconButton ---- */
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-dark-border);
+  background: var(--color-cream);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--color-dark-border);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.icon-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-dark-border);
+}
+.icon-button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--color-dark-border);
+}
+
+/* ---- Avatar ---- */
+.pixel-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-dark-border);
+  background: var(--color-menu-blue);
+  color: white;
+  font-family: var(--font-pixel);
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+.pixel-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* ---- PokemonCard ---- */
+.pokemon-card {
+  background: var(--color-cream);
+  border: 3px solid var(--color-dark-border);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+.pokemon-card__sprite {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.pokemon-card__name {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-align: center;
+}
+.pokemon-card--selectable { cursor: pointer; transition: transform 0.1s; }
+.pokemon-card--selectable:hover { transform: translateY(-2px); }
+.pokemon-card--selected { outline: 3px solid var(--color-grass); }
+
+/* ---- ChatMessage ---- */
+.chat-message {
+  padding: 6px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(44, 62, 80, 0.12);
+  word-break: break-word;
+}
+.chat-message__author {
+  font-weight: 700;
+  margin-right: 6px;
+}
+.chat-message--system {
+  font-style: italic;
+  color: #7a6f5a;
+  background: rgba(74, 144, 217, 0.08);
+}
+.chat-message--roll {
+  background: rgba(92, 184, 92, 0.1);
+  font-family: var(--font-mono);
+}
+
+/* ---- StatusIcon ---- */
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: white;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  text-transform: uppercase;
+}
+.status-icon--burn { background: #f08030; }
+.status-icon--poison { background: #a040a0; }
+.status-icon--paralysis { background: #f8d030; color: #333; }
+.status-icon--freeze { background: #98d8d8; color: #333; }
+.status-icon--sleep { background: #7c7c9c; }
+.status-icon--confused { background: #f85888; }
+.status-icon--flinch { background: #a8a878; }
+.status-icon--default { background: var(--color-dark-border); }
+
+/* ---- TurnOrderBar ---- */
+.turn-order-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 8px;
+  background: rgba(26, 26, 46, 0.85);
+  border: 3px solid var(--color-dark-border);
+}
+.turn-order-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border: 2px solid var(--color-dark-border);
+  background: var(--color-cream);
+  min-width: 54px;
+  flex: 0 0 auto;
+}
+.turn-order-item--active {
+  outline: 3px solid var(--color-bag-orange);
+  background: #fff6e0;
+}
+.turn-order-item--fainted { opacity: 0.4; filter: grayscale(1); }
+.turn-order-item__name {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  text-align: center;
+}
+
+/* ---- Battle backgrounds ---- */
+.battle-bg {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.battle-bg--mountain {
+  background:
+    linear-gradient(180deg, #6db3e8 0%, #a7d3a0 55%, #6f8f5a 100%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 8px, transparent 8px 16px);
+}
+.battle-bg--field {
+  background: linear-gradient(180deg, #87ceeb 0%, #aee6a0 55%, #5cb85c 100%);
+}
+.battle-bg--city {
+  background: linear-gradient(180deg, #2c3e50 0%, #4a6fa5 60%, #7c8a99 100%);
+}
+.battle-bg--cave {
+  background: linear-gradient(180deg, #1a1a2e 0%, #2c2c44 60%, #3a2f4a 100%);
+}
+
+/* ---- Spinner ---- */
+.pixel-spinner {
+  width: 24px;
+  height: 24px;
+  border: 4px solid rgba(44, 62, 80, 0.25);
+  border-top-color: var(--color-menu-blue);
+  animation: pixel-spin 0.7s steps(8) infinite;
+}
+@keyframes pixel-spin {
+  to { transform: rotate(360deg); }
+}

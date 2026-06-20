@@ -8,5 +8,59 @@
   "turnOrder": "Ordine di Iniziativa",
   "actionsRemaining": "{{used}}/{{max}} azioni",
   "reactionWindow": "Finestra Reazione — Schivare o Scontrare?",
-  "round": "Round {{n}}"
+  "round": "Round {{n}}",
+  "evade": "Schiva",
+  "clash": "Scontro",
+  "block": "Blocca",
+  "endRound": "Fine Round",
+  "rollInitiative": "Tira Iniziativa",
+  "accuracy": "Precisione",
+  "damage": "Danno",
+  "hit": "Colpito!",
+  "miss": "Mancato!",
+  "superEffective": "Superefficace!",
+  "notVeryEffective": "Non molto efficace...",
+  "immune": "Non ha effetto...",
+  "critical": "Colpo Critico!",
+  "fainted": "{{name}} è esausto!",
+  "chooseMove": "Scegli una mossa",
+  "noPp": "Frequenza esaurita",
+  "log": "Registro Battaglia",
+  "weather": "Meteo",
+  "status": "Stato",
+  "victory": "Vittoria!",
+  "defeat": "Sconfitta...",
+  "setup": {
+    "title": "Imposta Battaglia",
+    "enemies": "Nemici",
+    "allies": "Giocatori",
+    "background": "Sfondo",
+    "addEnemy": "Aggiungi Nemico",
+    "addAlly": "Aggiungi Giocatore",
+    "start": "Inizia Battaglia",
+    "officialRules": "Regole ufficiali Pokérole",
+    "backgrounds": {
+      "mountain": "Montagna",
+      "field": "Campagna",
+      "city": "Città",
+      "cave": "Caverna"
+    }
+  },
+  "generator": {
+    "title": "Generatore Pokémon",
+    "random": "Casuale",
+    "bySpecies": "Per Specie",
+    "rank": "Rango",
+    "species": "Specie",
+    "generate": "Genera",
+    "ranks": {
+      "starter": "Principiante",
+      "beginner": "Novizio",
+      "amateur": "Amatore",
+      "ace": "Asso",
+      "pro": "Pro",
+      "master": "Maestro",
+      "champion": "Campione"
+    }
+  }
 }

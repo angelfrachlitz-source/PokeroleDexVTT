@@ -1,0 +1,38 @@
+{
+  "title": "Campagne",
+  "myCampaigns": "Le mie Campagne",
+  "createCampaign": "Crea Campagna",
+  "joinCampaign": "Unisciti a una Campagna",
+  "campaignName": "Nome Campagna",
+  "inviteCode": "Codice Invito",
+  "enterCode": "Inserisci il codice",
+  "noCampaigns": "Nessuna campagna. Creane una o unisciti con un codice!",
+  "roleGm": "Game Master",
+  "rolePlayer": "Giocatore",
+  "open": "Apri",
+  "leave": "Abbandona",
+  "players": "Giocatori",
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Scrivi un messaggio...",
+    "empty": "Nessun messaggio ancora."
+  },
+  "dice": {
+    "title": "Dadi",
+    "roll": "Tira",
+    "pool": "Dadi",
+    "rolling": "Lancio...",
+    "result": "{{successes}} successi",
+    "log": "Registro Dadi"
+  },
+  "map": {
+    "title": "Mappa",
+    "upload": "Carica Mappa",
+    "noMap": "Nessuna mappa caricata",
+    "gmPanel": "Pannello GM",
+    "maps": "Mappe",
+    "tokens": "Token",
+    "addToken": "Aggiungi Token",
+    "startBattle": "Inizia Battaglia"
+  }
+}

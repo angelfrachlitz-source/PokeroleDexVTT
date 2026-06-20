@@ -3,5 +3,8 @@
   "suitcase": "Valigia — Campagne",
   "door": "Porta — Esci",
   "bookshelf": "Manuale PokéRole",
-  "roomTitle": "La tua Stanza"
+  "arcade": "Cabinato — Presto disponibile",
+  "roomTitle": "La tua Stanza",
+  "welcome": "Ciao, {{name}}!",
+  "hint": "Clicca un oggetto della stanza per iniziare"
 }

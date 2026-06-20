@@ -1,0 +1,38 @@
+{
+  "title": "Campaigns",
+  "myCampaigns": "My Campaigns",
+  "createCampaign": "Create Campaign",
+  "joinCampaign": "Join a Campaign",
+  "campaignName": "Campaign Name",
+  "inviteCode": "Invite Code",
+  "enterCode": "Enter the code",
+  "noCampaigns": "No campaigns yet. Create one or join with a code!",
+  "roleGm": "Game Master",
+  "rolePlayer": "Player",
+  "open": "Open",
+  "leave": "Leave",
+  "players": "Players",
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Type a message...",
+    "empty": "No messages yet."
+  },
+  "dice": {
+    "title": "Dice",
+    "roll": "Roll",
+    "pool": "Dice",
+    "rolling": "Rolling...",
+    "result": "{{successes}} successes",
+    "log": "Dice Log"
+  },
+  "map": {
+    "title": "Map",
+    "upload": "Upload Map",
+    "noMap": "No map loaded",
+    "gmPanel": "GM Panel",
+    "maps": "Maps",
+    "tokens": "Tokens",
+    "addToken": "Add Token",
+    "startBattle": "Start Battle"
+  }
+}

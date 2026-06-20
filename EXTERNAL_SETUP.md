@@ -16,9 +16,9 @@
 ### Get API Keys
 1. Go to **Project Settings → API**
 2. Copy and save:
-   - **Project URL** → `VITE_SUPABASE_URL` : https://tuirlygilqkwgukqfiib.supabase.co
-   - **anon public key** → `VITE_SUPABASE_ANON_KEY`: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR1aXJseWdpbHFrd2d1a3FmaWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5NzAwMzEsImV4cCI6MjA5NzU0NjAzMX0.QVyBAi47sJ2GgG-3i_vJUhvjUeZL9CSYVxMOZVrLQoA
-   - **service_role key** → `SUPABASE_SERVICE_ROLE_KEY` (NEVER expose to frontend) : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR1aXJseWdpbHFrd2d1a3FmaWliIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MTk3MDAzMSwiZXhwIjoyMDk3NTQ2MDMxfQ.eUhbwgDsXiVV_KScmuRJwZfbiQO_mlXzu4SrRxvVdWc
+   - **Project URL** → `VITE_SUPABASE_URL` (es. `https://tuirlygilqkwgukqfiib.supabase.co`)
+   - **anon public key** → `VITE_SUPABASE_ANON_KEY`
+   - **service_role key** → solo backend Supabase, **mai** nel frontend o su GitHub
 
 ### Run Migrations
 ```bash
@@ -260,17 +260,23 @@ Action types supportati (v1): `end_round`, `roll_initiative`, `move`, `evade`, `
 ### Connect Repository
 1. Push code to GitHub
 2. Go to [https://vercel.com](https://vercel.com) and import the repository
-3. Framework preset: **Vite**
-4. Root directory: `apps/web`
-5. Build command: `cd ../.. && pnpm run build --filter=web`
-6. Output directory: `dist`
+3. **Root Directory:** lascia **vuoto** (repo root) — usa [`vercel.json`](../vercel.json)
+4. Framework preset: **Other** (monorepo, non solo Vite)
+5. `vercel.json` imposta già install/build/output corretti
 
-### Environment Variables (Vercel Dashboard)
-```
-VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_ANON_KEY=your_anon_key
-VITE_APP_URL=https://your-app.vercel.app
-```
+### Environment Variables (Vercel Dashboard → Settings → Environment Variables)
+
+Per **Production**, **Preview**, **Development**:
+
+| Name | Value |
+|------|-------|
+| `VITE_SUPABASE_URL` | `https://tuirlygilqkwgukqfiib.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | anon key da Supabase Dashboard |
+| `VITE_APP_URL` | URL del deploy Vercel |
+
+Warning `[warn] VITE_*` in turbo = env mancanti in build. Su Vercel devono essere impostate.
+
+**Non** aggiungere `service_role` su Vercel.
 
 ### Custom Domain (optional)
 Vercel → Project Settings → Domains → add your domain
@@ -285,8 +291,8 @@ After deploy, update:
 
 Create `apps/web/.env.local`:
 ```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR1aXJseWdpbHFrd2d1a3FmaWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5NzAwMzEsImV4cCI6MjA5NzU0NjAzMX0.QVyBAi47sJ2GgG-3i_vJUhvjUeZL9CSYVxMOZVrLQoA
+VITE_SUPABASE_URL=https://tuirlygilqkwgukqfiib.supabase.co
+VITE_SUPABASE_ANON_KEY=your_anon_key_here
 VITE_APP_URL=http://localhost:5173
 ```
 
@@ -348,139 +354,57 @@ git push -u origin main
 
 For a small gaming group (2–10 players), free tiers are sufficient.
 
-C:\Users\angel\OneDrive\Desktop\PokeroleDex>npm install
-npm warn ERESOLVE overriding peer dependency
-npm warn While resolving: typescript@5.9.3
-npm warn Found: peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/rule-tester@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/rule-tester
-npm warn   dev @typescript-eslint/rule-tester@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn
-npm warn Could not resolve dependency:
-npm warn peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/rule-tester@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/rule-tester
-npm warn   dev @typescript-eslint/rule-tester@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn ERESOLVE overriding peer dependency
-npm warn While resolving: typescript@5.9.3
-npm warn Found: peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/type-utils@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/type-utils
-npm warn   dev @typescript-eslint/type-utils@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn
-npm warn Could not resolve dependency:
-npm warn peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/type-utils@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/type-utils
-npm warn   dev @typescript-eslint/type-utils@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn ERESOLVE overriding peer dependency
-npm warn While resolving: typescript@5.9.3
-npm warn Found: peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/utils@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/utils
-npm warn   dev @typescript-eslint/utils@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn   2 more (@typescript-eslint/rule-tester, @typescript-eslint/type-utils)
-npm warn
-npm warn Could not resolve dependency:
-npm warn peer eslint@"^8.57.0 || ^9.0.0 || ^10.0.0" from @typescript-eslint/utils@8.61.1
-npm warn node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/node_modules/@typescript-eslint/utils
-npm warn   dev @typescript-eslint/utils@"^8.24.1" from typescript@5.9.3
-npm warn   node_modules/.pnpm/typescript@5.9.3/node_modules/typescript
-npm warn   2 more (@typescript-eslint/rule-tester, @typescript-eslint/type-utils)
-npm warn reify invalid or damaged lockfile detected
-npm warn reify please re-try this operation once it completes
-npm warn reify so that the damage can be corrected, or perform
-npm warn reify a fresh install with no lockfile if the problem persists.
-npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
-npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
-npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-npm warn deprecated circular-json@0.3.3: CircularJSON is in maintenance only, flatted is its successor.
-npm warn deprecated glob@7.1.2: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-npm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
-npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-npm warn deprecated eslint@4.18.2: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-npm warn cleanup Failed to remove some directories [
-npm warn cleanup   [
-npm warn cleanup     '\\\\?\\C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint',
-npm warn cleanup     [Error: EPERM: operation not permitted, rmdir 'C:\Users\angel\OneDrive\Desktop\PokeroleDex\node_modules\.pnpm\typescript@5.9.3\node_modules\typescript\node_modules\@typescript-eslint\utils\node_modules'] {
-npm warn cleanup       errno: -4048,
-npm warn cleanup       code: 'EPERM',
-npm warn cleanup       syscall: 'rmdir',
-npm warn cleanup       path: 'C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint\\utils\\node_modules'
-npm warn cleanup     }
-npm warn cleanup   ],
-npm warn cleanup   [
-npm warn cleanup     '\\\\?\\C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint\\type-utils\\node_modules',
-npm warn cleanup     [Error: EPERM: operation not permitted, rmdir 'C:\Users\angel\OneDrive\Desktop\PokeroleDex\node_modules\.pnpm\typescript@5.9.3\node_modules\typescript\node_modules\@typescript-eslint\type-utils\node_modules\@typescript-eslint\typescript-estree'] {
-npm warn cleanup       errno: -4048,
-npm warn cleanup       code: 'EPERM',
-npm warn cleanup       syscall: 'rmdir',
-npm warn cleanup       path: 'C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint\\type-utils\\node_modules\\@typescript-eslint\\typescript-estree'
-npm warn cleanup     }
-npm warn cleanup   ],
-npm warn cleanup   [
-npm warn cleanup     '\\\\?\\C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint\\rule-tester',
-npm warn cleanup     [Error: EPERM: operation not permitted, rmdir 'C:\Users\angel\OneDrive\Desktop\PokeroleDex\node_modules\.pnpm\typescript@5.9.3\node_modules\typescript\node_modules\@typescript-eslint\rule-tester\node_modules'] {
-npm warn cleanup       errno: -4048,
-npm warn cleanup       code: 'EPERM',
-npm warn cleanup       syscall: 'rmdir',
-npm warn cleanup       path: 'C:\\Users\\angel\\OneDrive\\Desktop\\PokeroleDex\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\node_modules\\@typescript-eslint\\rule-tester\\node_modules'
-npm warn cleanup     }
-npm warn cleanup   ]
-npm warn cleanup ]
-npm error Cannot destructure property 'package' of 'node.target' as it is null.
-npm notice
-npm notice New minor version of npm available! 11.11.0 -> 11.17.0
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.17.0
-npm notice To update run: npm install -g npm@11.17.0
-npm notice
-npm error A complete log of this run can be found in: C:\Users\angel\AppData\Local\npm-cache\_logs\2026-06-20T18_59_49_971Z-debug-0.log
+---
 
+## Troubleshooting
 
-----------
+### 1. `npm install` fallisce (lockfile corrotto, EPERM)
 
-C:\Users\angel\OneDrive\Desktop\PokeroleDex>pnpm run preload:pokeapi
+**Causa:** questo repo usa **pnpm**, non npm. `npm install` su un monorepo pnpm corrompe `node_modules`.
 
-> pokeroledex@ preload:pokeapi C:\Users\angel\OneDrive\Desktop\PokeroleDex
-> tsx scripts/preload-pokeapi.ts
+**Fix (PowerShell):**
+```powershell
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+Remove-Item package-lock.json -ErrorAction SilentlyContinue
+corepack enable
+pnpm install
+```
 
-  50 sprites...
-  100 sprites...
-  150 sprites...
-  200 sprites...
-  250 sprites...
-  300 sprites...
-  350 sprites...
-  400 sprites...
-  450 sprites...
-  500 sprites...
-  550 sprites...
-  600 sprites...
-  650 sprites...
-  700 sprites...
-  750 sprites...
-  800 sprites...
-  850 sprites...
-  900 sprites...
-  950 sprites...
-Done. Downloaded: 984, Failed: 216
+**Usa sempre `pnpm`**, mai `npm install`.
 
--------
+---
 
-[warn]   - VITE_SUPABASE_URL 
-[warn]   - VITE_APP_URL 
-[warn]   - VITE_SUPABASE_ANON_KEY 
-[warn] @pokeroledex/ui#build
-[warn]   - VITE_SUPABASE_URL 
-[warn]   - VITE_APP_URL 
-[warn]   - VITE_SUPABASE_ANON_KEY 
-  Tasks:    3 successful, 6 total
- Cached:    0 cached, 6 total
-   Time:    6.099s 
-Summary:    /vercel/path0/.turbo/runs/3FPsXtAKkWOEChP41fzHdyzYMQq.json
- Failed:    @pokeroledex/game-data#build
- ERROR  run failed: command  exited (2)
- ELIFECYCLE  Command failed with exit code 2.
-Error: Command "pnpm run build" exited with 2
+### 2. Vercel build: `@pokeroledex/game-data#build` failed
+
+**Causa:** i file `packages/game-data/src/generated/` non sono su git (generati a build time).
+
+**Fix:** il `vercel.json` e lo script root `build` eseguono `build:game-data` prima di turbo. Assicurati che:
+- Root Directory su Vercel sia **vuoto** (repo root)
+- Push includa `vercel.json` aggiornato
+- Redeploy
+
+Test locale:
+```bash
+pnpm run build:game-data
+pnpm run build
+```
+
+---
+
+### 3. `preload:pokeapi` — Failed: 216
+
+**Normale.** Mega form, regionali e slug non mappati su PokeAPI falliscono. 984/1200 sprite è OK. L'app usa fallback `/assets/pokemon/unknown.png` per quelli mancanti.
+
+---
+
+### 4. Warning `VITE_SUPABASE_*` in turbo build
+
+**Su Vercel:** aggiungi le 3 env vars in Dashboard (sezione 5).
+
+**In locale:** copia `apps/web/.env.example` → `apps/web/.env.local` e compila i valori.
+
+---
+
+### 5. `supabase functions serve` — Docker error
+
+Vedi sezione 4: usa **deploy cloud** senza Docker, oppure installa Docker Desktop.

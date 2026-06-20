@@ -7,5 +7,22 @@
   "retry": "Riprova",
   "back": "Indietro",
   "confirm": "Conferma",
-  "appName": "PokéRole VTT"
+  "create": "Crea",
+  "join": "Unisciti",
+  "delete": "Elimina",
+  "edit": "Modifica",
+  "search": "Cerca",
+  "send": "Invia",
+  "yes": "Sì",
+  "no": "No",
+  "settings": "Impostazioni",
+  "language": "Lingua",
+  "gm": "Game Master",
+  "player": "Giocatore",
+  "online": "Online",
+  "offline": "Offline",
+  "appName": "PokéRole VTT",
+  "comingSoon": "In arrivo",
+  "desktopOnlyTitle": "Serve un desktop",
+  "desktopOnlyBody": "PokéRole VTT è pensato per schermi grandi. Apri il sito da un computer per giocare."
 }

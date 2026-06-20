@@ -1,0 +1,14 @@
+{
+  "title": "Adventure Mode",
+  "newRun": "New Run",
+  "continueRun": "Continue",
+  "chooseStarter": "Choose your Starter",
+  "map": "Map",
+  "battle": "Battle",
+  "rest": "Rest",
+  "shop": "Shop",
+  "boss": "Boss",
+  "reward": "Reward",
+  "gameOver": "Game Over",
+  "comingSoon": "Adventure mode is coming soon!"
+}

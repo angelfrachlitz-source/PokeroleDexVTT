@@ -8,5 +8,59 @@
   "turnOrder": "Turn Order",
   "actionsRemaining": "{{used}}/{{max}} actions",
   "reactionWindow": "Reaction Window — Evade or Clash?",
-  "round": "Round {{n}}"
+  "round": "Round {{n}}",
+  "evade": "Evade",
+  "clash": "Clash",
+  "block": "Block",
+  "endRound": "End Round",
+  "rollInitiative": "Roll Initiative",
+  "accuracy": "Accuracy",
+  "damage": "Damage",
+  "hit": "Hit!",
+  "miss": "Miss!",
+  "superEffective": "Super effective!",
+  "notVeryEffective": "Not very effective...",
+  "immune": "It had no effect...",
+  "critical": "Critical Hit!",
+  "fainted": "{{name}} fainted!",
+  "chooseMove": "Choose a move",
+  "noPp": "No uses left",
+  "log": "Battle Log",
+  "weather": "Weather",
+  "status": "Status",
+  "victory": "Victory!",
+  "defeat": "Defeat...",
+  "setup": {
+    "title": "Battle Setup",
+    "enemies": "Enemies",
+    "allies": "Players",
+    "background": "Background",
+    "addEnemy": "Add Enemy",
+    "addAlly": "Add Player",
+    "start": "Start Battle",
+    "officialRules": "Official Pokérole rules",
+    "backgrounds": {
+      "mountain": "Mountain",
+      "field": "Field",
+      "city": "City",
+      "cave": "Cave"
+    }
+  },
+  "generator": {
+    "title": "Pokémon Generator",
+    "random": "Random",
+    "bySpecies": "By Species",
+    "rank": "Rank",
+    "species": "Species",
+    "generate": "Generate",
+    "ranks": {
+      "starter": "Starter",
+      "beginner": "Beginner",
+      "amateur": "Amateur",
+      "ace": "Ace",
+      "pro": "Pro",
+      "master": "Master",
+      "champion": "Champion"
+    }
+  }
 }

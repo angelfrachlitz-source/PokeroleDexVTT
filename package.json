@@ -2,7 +2,7 @@
   "name": "pokeroledex",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
+    "build": "pnpm run build:game-data && turbo run build",
     "dev": "turbo run dev",
     "test": "turbo run test",
     "lint": "turbo run lint",

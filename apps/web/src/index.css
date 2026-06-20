@@ -1,16 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-grass: #5cb85c;
+  --color-grass-dark: #3d8b3d;
+  --color-menu-blue: #4a90d9;
+  --color-fight-red: #e74c3c;
+  --color-bag-orange: #f39c12;
+  --color-run-blue: #3498db;
+  --color-cream: #f5f0e1;
+  --color-ink: #2c3e50;
+  --color-night: #1a1a2e;
+  --color-night-2: #16213e;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html,
+body {
+  min-height: 100vh;
+}
+
 body {
   font-family: var(--font-body);
-  background: #1a1a2e;
-  color: var(--color-dark-border);
-  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(74, 144, 217, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(92, 184, 92, 0.16), transparent 45%),
+    linear-gradient(160deg, #1a1a2e 0%, #16213e 60%, #0f1626 100%);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* Crisp pixel sprites */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle CRT scanline overlay for retro flavour */
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.06) 0px,
+    rgba(0, 0, 0, 0.06) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 50;
+  mix-blend-mode: multiply;
+}
+
+/* Animations */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes float-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.anim-blink {
+  animation: blink 1.1s step-end infinite;
+}
+.anim-float-up {
+  animation: float-up 0.25s ease-out both;
+}
+.anim-pop-in {
+  animation: pop-in 0.2s ease-out both;
+}
+.anim-pulse-soft {
+  animation: pulse-soft 1.2s ease-in-out infinite;
+}
+
+/* Thin retro scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-menu-blue);
+  border: 2px solid var(--color-ink);
 }
